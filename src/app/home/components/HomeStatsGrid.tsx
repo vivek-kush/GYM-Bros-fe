@@ -68,6 +68,16 @@ function getBmiLabel(bmi: number | undefined): string {
   return "Obese";
 }
 
+function getWeightColor(bmi: number | undefined): string {
+  if (typeof bmi !== "number" || !Number.isFinite(bmi)) {
+    return colors.text.secondary;
+  }
+  if (bmi < 18.5) return colors.warning.main;
+  if (bmi < 25) return colors.success.light;
+  if (bmi < 30) return colors.error.light;
+  return colors.error.main;
+}
+
 function getBmiValue(bmi: number | undefined): string {
   if (typeof bmi !== "number" || !Number.isFinite(bmi)) return "-";
   return bmi.toFixed(1);
@@ -77,6 +87,7 @@ export default function HomeStatsGrid({ stats, user }: HomeStatsGridProps) {
   const bmiValue = getBmiValue(user?.BMI);
   const bmiColor = getBmiColor(user?.BMI);
   const bmiLabel = getBmiLabel(user?.BMI);
+  const weightColor = getWeightColor(user?.BMI);
   const age = calculateAge(user?.dateOfBirth);
   const height =
     typeof user?.height === "number" && Number.isFinite(user.height)
@@ -109,7 +120,7 @@ export default function HomeStatsGrid({ stats, user }: HomeStatsGridProps) {
       <StatBox label="BMI" value={bmiValue} textColor={bmiColor} />
       <StatBox label="BMI Status" value={bmiLabel} textColor={bmiColor} />
       <StatBox label="Age" value={age} />
-      <StatBox label="Weight" value={weight} />
+      <StatBox label="Weight" value={weight} textColor={weightColor} />
       <StatBox label="Height" value={height} />
       <StatBox
         label="Last Workout"

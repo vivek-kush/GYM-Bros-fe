@@ -1,7 +1,6 @@
 // Central API config for base URL
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://unrespectful-vascularly-basilia.ngrok-free.dev/api";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050";
 
 export default API_URL;
